@@ -27,3 +27,4 @@ td .btn{padding:6px 12px;font-size:14px;margin:0;white-space:nowrap}
 .next{margin-top:2.5em;padding-top:1em;border-top:1px solid var(--line)}
 .foot{background:var(--dark);color:#aab0b8;font-size:14px;padding:28px 0}.foot .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:28px}.foot strong{color:#fff}.foot a{color:#ffb08f}
 @media(max-width:640px){.hero h1{font-size:30px}.doc h1{font-size:28px}.pc,.foot .wrap{grid-template-columns:1fr}.ev{grid-template-columns:1fr;gap:4px}.bar nav a{margin:0 14px 0 0}}
+.btn.amz{background:#14161a;color:#fff}

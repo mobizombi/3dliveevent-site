@@ -10,6 +10,10 @@ GO={
  'prusa':('Prusa Research','https://www.prusa3d.com/'),
  'sovol':('Sovol','https://sovol3d.com/'),
 }
+AMZ_TAG='cheapadeal-20'
+def amz(q,label='Check price on Amazon'):
+    from urllib.parse import quote_plus
+    return f'<a class="btn amz" href="https://www.amazon.com/s?k={quote_plus(q)}&tag={AMZ_TAG}" rel="sponsored nofollow noopener">{label}</a>'
 def go(k,label=None): return f'<a class="btn" href="/go/{k}/" rel="sponsored nofollow">{label or "Check price at "+GO[k][0]}</a>'
 NAV=[('/best-3d-printers-for-beginners/','Printers'),('/free-3d-model-sites/','Free models'),('/pla-vs-petg/','Filament'),('/3d-printing-events-2027/','Events')]
 def shell(path,title,desc,body,robots='index,follow',schema=''):
@@ -21,7 +25,7 @@ def shell(path,title,desc,body,robots='index,follow',schema=''):
 </head><body>
 <header class="bar"><div class="wrap"><a class="logo" href="/"><span class="cube" aria-hidden="true"></span>3D Live Event</a><nav>{nav}</nav></div></header>
 <main>{body}</main>
-<footer class="foot"><div class="wrap"><div><strong>3D Live Event</strong><p>Plain-English guides to desktop 3D printing: what to buy, where to find models, which filament to use, and which shows are worth the trip.</p></div><div><p>Some links are affiliate links. If you buy through them we may earn a commission at no extra cost to you. It does not change what we recommend. Specs and prices change often, so check the maker's page before you buy.</p><p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p></div></div></footer>
+<footer class="foot"><div class="wrap"><div><strong>3D Live Event</strong><p>Plain-English guides to desktop 3D printing: what to buy, where to find models, which filament to use, and which shows are worth the trip.</p></div><div><p>Some links are affiliate links. If you buy through them we may earn a commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. It does not change what we recommend. Specs and prices change often, so check the maker's page before you buy.</p><p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a></p></div></div></footer>
 </body></html>'''
 def art(path,title,h1,desc,lead,body,crumb):
     return shell(path,title,desc,f'''<div class="wrap doc"><p class="crumb"><a href="/">Home</a> / {crumb}</p><p class="kicker">Updated {UPD}</p><h1>{h1}</h1><p class="lead">{lead}</p>{body}</div>''')
@@ -37,8 +41,8 @@ P=[
 ('anycubic','Anycubic Kobra S1 Combo','Best budget multicolour setup','Enclosed CoreXY printer bundled with Anycubic\'s multi-material unit, so multicolour printing comes in the box rather than as an add-on.',['Multicolour included in the bundle','Enclosed'],['Multicolour printing wastes filament on every colour change (true for all brands)']),
 ('prusa','Prusa Core One','Best for long-term reliability and repairability','Prusa\'s enclosed CoreXY printer, available as a kit or assembled. Open-source firmware and slicer, excellent support and parts availability. You pay more up front for a machine you can maintain for years.',['Open ecosystem, repairable, great support','Kit option if you want to learn the machine'],['Higher price','Ships from Europe, check delivery times']),
 ]
-rows=''.join(f'<tr><td><strong>{n}</strong></td><td>{w}</td><td>{go(k,"See it")}</td></tr>' for k,n,w,*_ in P)
-cards=''.join(f'''<section class="pick" id="{n.lower().replace(" ","-").replace("/","").replace("--","-")}"><p class="tag">{w}</p><h2>{n}</h2><p>{d}</p><div class="pc"><div><h3>Good</h3><ul>{"".join(f"<li>{x}</li>" for x in pros)}</ul></div><div><h3>Watch out</h3><ul>{"".join(f"<li>{x}</li>" for x in cons)}</ul></div></div><p>{go(k)}</p></section>''' for k,n,w,d,pros,cons in P)
+rows=''.join(f'<tr><td><strong>{n}</strong></td><td>{w}</td><td>{amz(n.replace(" / "," "),"Amazon")}</td></tr>' for k,n,w,*_ in P)
+cards=''.join(f'''<section class="pick" id="{n.lower().replace(" ","-").replace("/","").replace("--","-")}"><p class="tag">{w}</p><h2>{n}</h2><p>{d}</p><div class="pc"><div><h3>Good</h3><ul>{"".join(f"<li>{x}</li>" for x in pros)}</ul></div><div><h3>Watch out</h3><ul>{"".join(f"<li>{x}</li>" for x in cons)}</ul></div></div><p>{amz(n.replace(' / ',' '))} {go(k,'Buy from '+GO[k][0])}</p></section>''' for k,n,w,d,pros,cons in P)
 pages['/best-3d-printers-for-beginners/']=art('/best-3d-printers-for-beginners/','Best 3D Printers for Beginners (2026): 7 Picks by Need','Best 3D printers for beginners in 2026','Seven beginner-friendly 3D printers picked by what you actually want to print: the easiest first printer, budget, enclosed, multicolour and long-term picks.',
 'Most beginner regret comes from buying for the wrong job. Pick by what you want to print, not by the spec sheet. Here are seven printers that are easy to live with, grouped by what each one is best at.',
 f'''<div class="summary"><h2>Quick picks</h2><table><thead><tr><th>Printer</th><th>Best for</th><th></th></tr></thead><tbody>{rows}</tbody></table></div>
@@ -74,7 +78,7 @@ pages['/pla-vs-petg/']=art('/pla-vs-petg/','PLA vs PETG (and TPU, ABS, ASA): Whi
 f'''<table><thead><tr><th>Filament</th><th>Strengths</th><th>Weak spots</th><th>Use it for</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>PLA vs PETG in one paragraph</h2><p>PLA is the easy default: it prints cleanly on almost any machine and looks great. Its weakness is heat; it starts to soften around the temperature of a car interior in summer. PETG is tougher, bends before it snaps and handles more heat, but it strings more and needs slightly more tuning. If a print is decorative, use PLA. If it has to do a job, try PETG.</p>
 <h2>Buying filament without regret</h2><ul><li><strong>Diameter:</strong> almost every modern printer uses 1.75 mm.</li><li><strong>Keep it dry.</strong> PETG and TPU absorb moisture, which causes stringing and weak prints. Store spools sealed with desiccant.</li><li><strong>Match the brand's profile.</strong> Printer makers ship tuned profiles for their own filament, which is the easiest place to start.</li><li><strong>Buy one colour in bulk</strong> once you know you like a material, rather than many single spools.</li></ul>
-<p>{go("bambulab","Bambu filament")} {go("elegoo","Elegoo filament")} {go("anycubic","Anycubic filament")}</p>
+<p>{amz("PLA filament 1.75mm","PLA on Amazon")} {amz("PETG filament 1.75mm","PETG on Amazon")} {amz("TPU filament 1.75mm","TPU on Amazon")} {amz("filament dryer box","Filament dryers on Amazon")}</p>
 <h2>FAQ</h2><h3>Is PETG stronger than PLA?</h3><p>PETG is tougher (less brittle) and more heat-resistant. PLA can be stiffer, but it snaps rather than bends.</p><h3>Do I need an enclosure for PETG?</h3><p>No. PETG prints fine on open printers. ABS and ASA are the ones that need an enclosure.</p>
 <p class="next">Next: <a href="/resin-vs-fdm/">resin vs FDM</a> · <a href="/best-3d-printers-for-beginners/">best beginner printers</a></p>''','Filament')
 
@@ -89,7 +93,7 @@ pages['/resin-vs-fdm/']=art('/resin-vs-fdm/','Resin vs FDM 3D Printing: Which Sh
 <tr><td>Best for</td><td>Functional parts, props, household items</td><td>Miniatures, jewellery masters, dental, tiny detail</td></tr></tbody></table>
 <h2>Who should buy resin</h2><p>Tabletop and miniature painters, and anyone whose prints are smaller than a fist and need fine detail. Plan for a well-ventilated space, nitrile gloves, isopropyl alcohol or a wash station, and a curing light.</p>
 <h2>Who should buy FDM</h2><p>Everyone else, especially as a first printer. It is cleaner, cheaper per part, and the models people print most (organisers, tools, props, replacement parts) suit it better.</p>
-<p class="next">Next: <a href="/best-3d-printers-for-beginners/">best beginner FDM printers</a></p>''','Resin vs FDM')
+<p>'''+amz('resin 3D printer','Resin printers on Amazon')+' '+amz('resin 3D printer wash and cure station','Wash and cure stations on Amazon')+'''</p><p class="next">Next: <a href="/best-3d-printers-for-beginners/">best beginner FDM printers</a></p>''','Resin vs FDM')
 
 # ---------- EVENTS ----------
 E=[('Apr 2027 (mid-April)','RAPID + TCT','Detroit, USA','North America\'s biggest additive manufacturing show. Industrial focus, big hardware launches.','https://www.rapid3devent.com/'),
