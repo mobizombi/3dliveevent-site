@@ -27,10 +27,11 @@ def shell(path,title,desc,body,robots='index,follow',schema=''):
 </head><body class="{GUIDE.get(path,'g0')}">
 <header class="bar"><div class="wrap"><a class="logo" href="/">{MARK}3D Live Event</a><nav>{nav}</nav></div></header>
 <main>{body}</main>
-<footer class="foot"><div class="wrap"><div><strong>3D Live Event</strong><p>Plain-English guides to desktop 3D printing: what to buy, where to find models, which filament to use, and which shows are worth the trip.</p></div><div><p>Some links are affiliate links. If you buy through them we may earn a commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. It does not change what we recommend. Specs and prices change often, so check the maker's page before you buy.</p><p class="flinks"><a href="/about/">About</a> <a href="/privacy/">Privacy</a></p></div></div></footer>
+<footer class="foot"><div class="wrap"><div><strong>3D Live Event</strong><p>Plain-English guides to desktop 3D printing: what to buy, where to find models, which filament to use, and which shows are worth the trip.</p></div><div><p>Some links are affiliate links. If you buy through them we may earn a commission at no extra cost to you. As an Amazon Associate we earn from qualifying purchases. It does not change what we recommend. Specs and prices change often, so check the maker's page before you buy.</p><p class="flinks"><a href="/about/">About</a> <a href="/affiliate-disclosure/">Affiliate disclosure</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a></p></div></div></footer>
 </body></html>'''
-def art(path,title,h1,desc,lead,body,crumb):
-    return shell(path,title,desc,f'''<div class="wrap doc"><p class="crumb"><a href="/">Home</a> / {crumb}</p><p class="kicker">Updated {UPD}</p><h1 class="layered">{h1}</h1><div class="wall" aria-hidden="true"></div><p class="lead">{lead}</p>{body}</div>''')
+DISC='<p class="disc">We may earn a commission when you buy through links on this page, at no extra cost to you. <a href="/affiliate-disclosure/">How we make money</a>.</p>'
+def art(path,title,h1,desc,lead,body,crumb,upd=None,disc=False):
+    return shell(path,title,desc,f'''<div class="wrap doc"><p class="crumb"><a href="/">Home</a> / {crumb}</p><p class="kicker">Updated {upd or UPD}</p><h1 class="layered">{h1}</h1><div class="wall" aria-hidden="true"></div><p class="lead">{lead}</p>{DISC if disc else ''}{body}</div>''')
 pages={}
 
 # ---------- PRINTERS ----------
@@ -52,7 +53,7 @@ f'''<div class="summary"><h2>Quick picks</h2><table><thead><tr><th>Printer</th><
 {cards}
 <h2>What actually matters for a first printer</h2><p><strong>Auto-calibration.</strong> Bed levelling used to be the number one reason beginners gave up. Every printer on this list levels itself.</p><p><strong>Software.</strong> A good slicer with sensible default profiles matters more than top speed. Bambu Studio, PrusaSlicer and Creality Print all ship ready-made profiles.</p><p><strong>Community.</strong> When something goes wrong, a popular printer means someone has already posted the fix.</p><p><strong>Enclosure only if you need it.</strong> For PLA and PETG an open frame is fine and easier to access. Buy an enclosure for ABS/ASA, or if you have pets and kids around.</p>
 <h2>FAQ</h2><h3>What is the easiest 3D printer for a complete beginner?</h3><p>The Bambu Lab A1 Mini is the most common answer: it calibrates itself, ships with good profiles and is small enough for a desk.</p><h3>Do I need an enclosed 3D printer?</h3><p>Only for heat-sensitive materials like ABS and ASA, or to keep curious hands away. For PLA, an open printer is fine.</p><h3>Resin or filament for a first printer?</h3><p>Filament (FDM) for most people. Resin gives finer detail for miniatures but needs ventilation, gloves and post-processing. See <a href="/resin-vs-fdm/">resin vs FDM</a>.</p>
-<p class="next">Next: <a href="/free-3d-model-sites/">where to find free models</a> · <a href="/pla-vs-petg/">which filament to start with</a></p>''','Printers')
+<p class="next">Next: <a href="/free-3d-model-sites/">where to find free models</a> · <a href="/pla-vs-petg/">which filament to start with</a></p>''','Printers',disc=True)
 
 # ---------- FREE MODELS ----------
 S=[('Printables','https://www.printables.com/','Prusa\'s model site. High-quality community uploads, good search, active contests and a points system you can trade for filament.'),
@@ -82,7 +83,7 @@ f'''<table><thead><tr><th>Filament</th><th>Strengths</th><th>Weak spots</th><th>
 <h2>Buying filament without regret</h2><ul><li><strong>Diameter:</strong> almost every modern printer uses 1.75 mm.</li><li><strong>Keep it dry.</strong> PETG and TPU absorb moisture, which causes stringing and weak prints. Store spools sealed with desiccant.</li><li><strong>Match the brand's profile.</strong> Printer makers ship tuned profiles for their own filament, which is the easiest place to start.</li><li><strong>Buy one colour in bulk</strong> once you know you like a material, rather than many single spools.</li></ul>
 <p>{amz("PLA filament 1.75mm","PLA on Amazon")} {amz("PETG filament 1.75mm","PETG on Amazon")} {amz("TPU filament 1.75mm","TPU on Amazon")} {amz("filament dryer box","Filament dryers on Amazon")}</p>
 <h2>FAQ</h2><h3>Is PETG stronger than PLA?</h3><p>PETG is tougher (less brittle) and more heat-resistant. PLA can be stiffer, but it snaps rather than bends.</p><h3>Do I need an enclosure for PETG?</h3><p>No. PETG prints fine on open printers. ABS and ASA are the ones that need an enclosure.</p>
-<p class="next">Next: <a href="/resin-vs-fdm/">resin vs FDM</a> · <a href="/best-3d-printers-for-beginners/">best beginner printers</a></p>''','Filament')
+<p class="next">Next: <a href="/resin-vs-fdm/">resin vs FDM</a> · <a href="/best-3d-printers-for-beginners/">best beginner printers</a></p>''','Filament',disc=True)
 
 # ---------- RESIN VS FDM ----------
 pages['/resin-vs-fdm/']=art('/resin-vs-fdm/','Resin vs FDM 3D Printing: Which Should You Buy?','Resin vs FDM: which kind of 3D printer?','Resin (SLA/MSLA) vs FDM filament printers compared on detail, cost, mess, safety and what each is best for.',
@@ -95,7 +96,7 @@ pages['/resin-vs-fdm/']=art('/resin-vs-fdm/','Resin vs FDM 3D Printing: Which Sh
 <tr><td>Best for</td><td>Functional parts, props, household items</td><td>Miniatures, jewellery masters, dental, tiny detail</td></tr></tbody></table>
 <h2>Who should buy resin</h2><p>Tabletop and miniature painters, and anyone whose prints are smaller than a fist and need fine detail. Plan for a well-ventilated space, nitrile gloves, isopropyl alcohol or a wash station, and a curing light.</p>
 <h2>Who should buy FDM</h2><p>Everyone else, especially as a first printer. It is cleaner, cheaper per part, and the models people print most (organisers, tools, props, replacement parts) suit it better.</p>
-<p>'''+amz('resin 3D printer','Resin printers on Amazon')+' '+amz('resin 3D printer wash and cure station','Wash and cure stations on Amazon')+'''</p><p class="next">Next: <a href="/best-3d-printers-for-beginners/">best beginner FDM printers</a></p>''','Resin vs FDM')
+<p>'''+amz('resin 3D printer','Resin printers on Amazon')+' '+amz('resin 3D printer wash and cure station','Wash and cure stations on Amazon')+'''</p><p class="next">Next: <a href="/best-3d-printers-for-beginners/">best beginner FDM printers</a></p>''','Resin vs FDM',disc=True)
 
 # ---------- EVENTS ----------
 E=[('Apr 2027 (mid-April)','RAPID + TCT','Detroit, USA','North America\'s biggest additive manufacturing show. Industrial focus, big hardware launches.','https://www.rapid3devent.com/'),
@@ -125,8 +126,28 @@ home=f'''<section class="hero"><div class="wrap hgrid"><div class="htext"><p cla
 </section>
 <section class="pickhome g1"><h2>If you only read one thing</h2><p>For most first-time buyers, a small self-calibrating printer like the <strong>Bambu Lab A1 Mini</strong> is the least frustrating start. Want ABS/ASA or a closed box around the printer? Go enclosed. Want colour? Get a multicolour bundle. <a href="/best-3d-printers-for-beginners/">See all seven picks</a>.</p></section></div>'''
 pages['/']=shell('/','3D Live Event - Beginner 3D Printers, Free Models, Filament Guides & Events','Plain-English 3D printing guides: the best beginner printers, free model sites, PLA vs PETG, resin vs FDM, and the 2027 3D printing events calendar.',home,schema='<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"3D Live Event","url":"https://3dliveevent.com/"}</script>')
-pages['/about/']=art('/about/','About 3D Live Event','About 3D Live Event','About 3D Live Event and how recommendations are made.','3D Live Event publishes plain-English guides to desktop 3D printing.','<p>Recommendations are based on manufacturer specifications, published reviews and community feedback, and are updated when new models ship. We do not claim hands-on tests we have not done.</p><p>The site earns money through affiliate links to printer and filament stores. That never decides a pick: the A1 Mini is our top beginner pick whether or not a commission exists.</p>','About')
-pages['/privacy/']=art('/privacy/','Privacy | 3D Live Event','Privacy','Privacy policy.','This site has no accounts or forms.','<p>Affiliate links send you to the store, which may set its own cookies to credit the referral. See each store\'s own privacy policy.</p>','Privacy')
+D='4 Dec 2026'
+pages['/about/']=art('/about/','About 3D Live Event','About 3D Live Event','Who runs 3D Live Event, how printer and filament picks are made, and how the site is funded.','3D Live Event publishes plain-English guides to desktop 3D printing for people buying their first or second printer.',
+'''<h2>Who runs the site</h2><p>3D Live Event is an independent site run by Adam S. under Traffic Goat, a small digital publishing studio. It is not owned by, or paid to promote, any printer or filament maker.</p>
+<h2>How picks are made</h2><ul><li><strong>Sources:</strong> manufacturer specifications, published reviews and long-running community threads (Reddit, maker forums and model-site "makes").</li><li><strong>No fake testing claims:</strong> we do not say we tested a printer by hand unless we did.</li><li><strong>Picked by job, not by spec sheet:</strong> each printer is listed for the kind of printing it suits best.</li><li><strong>Kept current:</strong> pages are reviewed when new models ship or prices move, and the "Updated" date at the top of each guide shows the last review.</li></ul>
+<h2>How the site is funded</h2><p>Some links on the site are affiliate links. If you buy through them, the store may pay us a commission at no extra cost to you. Commissions never decide a pick: the A1 Mini is our top beginner pick whether or not a commission exists. Full details are on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page.</p>
+<h2>Corrections and contact</h2><p>Spotted a wrong spec, a dead link or an outdated price? Tell us on the <a href="/contact/">contact page</a> and we will fix it.</p>''','About',upd=D)
+pages['/affiliate-disclosure/']=art('/affiliate-disclosure/','Affiliate Disclosure | 3D Live Event','Affiliate disclosure','How 3D Live Event earns money from affiliate links, which stores we may link to, and how that affects (and does not affect) our recommendations.','3D Live Event is free to read. It is paid for by affiliate commissions, and this page explains exactly how that works.',
+'''<h2>What an affiliate link is</h2><p>Some links on this site, such as "Check price on Amazon" and "Buy from" buttons, are affiliate links. If you click one and then buy something, the store may pay us a small commission. The price you pay is the same as if you went to the store directly.</p>
+<h2>Who we may earn from</h2><ul><li><strong>Amazon:</strong> as an Amazon Associate we earn from qualifying purchases.</li><li><strong>Printer and filament makers and their affiliate networks:</strong> for example Bambu Lab, Creality, Elegoo, Anycubic, Prusa Research and Sovol, where we are accepted into their programs. Some "Buy from" buttons go to the maker's own store through a short /go/ link on this site so we can keep the destination up to date.</li></ul>
+<h2>What affiliate links do not change</h2><ul><li>Which products we recommend, or the order we list them in.</li><li>What we say about a product's weak spots. Every pick has a "Watch out" list.</li><li>Whether we link to free resources. Many of our recommendations, like the free model sites, earn us nothing.</li></ul>
+<h2>Labelling</h2><p>Guides that contain affiliate links say so near the top of the page, and every page repeats it in the footer. Affiliate links are marked rel="sponsored" for search engines.</p>
+<h2>Questions</h2><p>If anything here is unclear, ask us on the <a href="/contact/">contact page</a>.</p>''','Affiliate disclosure',upd=D)
+pages['/contact/']=art('/contact/','Contact | 3D Live Event','Contact','How to contact 3D Live Event about corrections, partnerships or anything else.','The quickest way to reach us is email.',
+'''<p class="mail"><strong>Email:</strong> <a href="mailto:trafficgoathq@gmail.com?subject=3D%20Live%20Event">trafficgoathq@gmail.com</a></p>
+<h2>What to write to us about</h2><ul><li><strong>Corrections:</strong> a wrong spec, an outdated price or a broken link. Please include the page address.</li><li><strong>Brands and affiliate programs:</strong> partnership or program questions. We do not accept payment for placement in our picks.</li><li><strong>Event organisers:</strong> date changes or new shows for the events calendar.</li></ul>
+<p>We usually reply within two working days. 3D Live Event is run by Adam S. under Traffic Goat.</p>''','Contact',upd=D)
+pages['/privacy/']=art('/privacy/','Privacy Policy | 3D Live Event','Privacy policy','Privacy policy for 3D Live Event: what we collect (almost nothing), cookies, affiliate links and how to contact us.','Short version: we do not run accounts, forms, ads or analytics trackers, and we do not collect personal data.',
+'''<h2>What we collect</h2><p>Nothing that identifies you. The site has no accounts, sign-up forms, comments or analytics scripts. The hosting provider (GitHub Pages) may keep standard server logs, such as IP addresses, for security; see GitHub's privacy statement.</p>
+<h2>Cookies</h2><p>This site does not set its own cookies. Pages load fonts from Google Fonts, which receives your IP address to deliver them.</p>
+<h2>Affiliate links</h2><p>When you click an affiliate link, you leave this site and the store (for example Amazon or a printer maker) may set its own cookies to credit the referral. Their privacy policies apply from that point. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+<h2>Email</h2><p>If you email us, we use your message only to reply, and we do not add you to any list.</p>
+<h2>Contact</h2><p>Privacy questions: see the <a href="/contact/">contact page</a>.</p>''','Privacy',upd=D)
 
 for x in os.listdir(OUT):
     if x in ('_src','.git','.gitignore'): continue
@@ -139,8 +160,9 @@ for k,(n,u) in GO.items():
 shutil.copy(f'{OUT}/_src/style.css',f'{OUT}/style.css')
 open(f'{OUT}/CNAME','w').write('3dliveevent.com\n')
 open(f'{OUT}/robots.txt','w').write('User-agent: *\nDisallow: /go/\nSitemap: https://3dliveevent.com/sitemap.xml\n')
-idx=[p for p in pages if p not in ('/privacy/',)]
-open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://3dliveevent.com{p}</loc><lastmod>2026-11-25</lastmod></url>\n' for p in idx)+'</urlset>\n')
+idx=[p for p in pages]
+LM={'/':'2026-12-04','/about/':'2026-12-04','/affiliate-disclosure/':'2026-12-04','/contact/':'2026-12-04','/privacy/':'2026-12-04','/best-3d-printers-for-beginners/':'2026-12-04','/pla-vs-petg/':'2026-12-04','/resin-vs-fdm/':'2026-12-04'}
+open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://3dliveevent.com{p}</loc><lastmod>{LM.get(p,"2026-11-25")}</lastmod></url>\n' for p in idx)+'</urlset>\n')
 open(f'{OUT}/404.html','w').write(shell('/404.html','Not found | 3D Live Event','Page not found','<div class="wrap doc"><h1>That page is not here</h1><p><a href="/">Back to the guides</a></p></div>','noindex'))
 open(f'{OUT}/admin.html','w').write('<!doctype html><meta http-equiv="refresh" content="0;url=/"><meta name="robots" content="noindex">')
 print(len(pages),'pages')
