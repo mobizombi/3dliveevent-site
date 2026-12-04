@@ -158,7 +158,7 @@ for k,(n,u) in GO.items():
     d=f'{OUT}/go/{k}'; os.makedirs(d,exist_ok=True)
     open(d+'/index.html','w').write(f'<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url={u}"><title>{n}</title><script>location.replace("{u}")</script></head><body><a href="{u}" rel="sponsored nofollow">Continue to {n}</a></body></html>')
 shutil.copy(f'{OUT}/_src/style.css',f'{OUT}/style.css')
-open(f'{OUT}/CNAME','w').write('3dliveevent.com\n')
+open(f'{OUT}/CNAME','w').write('3dliveevent.com')
 open(f'{OUT}/robots.txt','w').write('User-agent: *\nDisallow: /go/\nSitemap: https://3dliveevent.com/sitemap.xml\n')
 idx=[p for p in pages]
 LM={'/':'2026-12-04','/about/':'2026-12-04','/affiliate-disclosure/':'2026-12-04','/contact/':'2026-12-04','/privacy/':'2026-12-04','/best-3d-printers-for-beginners/':'2026-12-04','/pla-vs-petg/':'2026-12-04','/resin-vs-fdm/':'2026-12-04'}
