@@ -16,7 +16,7 @@ def amz(q,label='Check price on Amazon'):
     return f'<a class="btn amz" href="https://www.amazon.com/s?k={quote_plus(q)}&tag={AMZ_TAG}" rel="sponsored nofollow noopener">{label}</a>'
 def go(k,label=None): return f'<a class="btn" href="/go/{k}/" rel="sponsored nofollow">{label or "Check price at "+GO[k][0]}</a>'
 NAV=[('/best-3d-printers-for-beginners/','Printers'),('/free-3d-model-sites/','Free models'),('/pla-vs-petg/','Filament'),('/3d-printing-events-2027/','Events')]
-GUIDE={'/best-3d-printers-for-beginners/':'g1','/free-3d-model-sites/':'g2','/pla-vs-petg/':'g3','/resin-vs-fdm/':'g4','/3d-printing-events-2027/':'g5'}
+GUIDE={'/best-3d-printers-for-beginners/':'g1','/free-3d-model-sites/':'g2','/pla-vs-petg/':'g3','/resin-vs-fdm/':'g4','/3d-printing-events-2027/':'g5','/3d-print-troubleshooting/':'g4'}
 MARK='<svg class="mark" viewBox="0 0 28 22" aria-hidden="true"><rect x="6" y="0" width="16" height="5" rx="2.5" fill="#FFC21A"/><rect x="3" y="8" width="22" height="5" rx="2.5" fill="currentColor"/><rect x="0" y="16" width="28" height="5" rx="2.5" fill="currentColor"/></svg>'
 def shell(path,title,desc,body,robots='index,follow',schema=''):
     nav=''.join(f'<a href="{u}"{" aria-current=page" if u==path else ""}>{t}</a>' for u,t in NAV)
@@ -53,7 +53,7 @@ f'''<div class="summary"><h2>Quick picks</h2><table><thead><tr><th>Printer</th><
 {cards}
 <h2>What actually matters for a first printer</h2><p><strong>Auto-calibration.</strong> Bed levelling used to be the number one reason beginners gave up. Every printer on this list levels itself.</p><p><strong>Software.</strong> A good slicer with sensible default profiles matters more than top speed. Bambu Studio, PrusaSlicer and Creality Print all ship ready-made profiles.</p><p><strong>Community.</strong> When something goes wrong, a popular printer means someone has already posted the fix.</p><p><strong>Enclosure only if you need it.</strong> For PLA and PETG an open frame is fine and easier to access. Buy an enclosure for ABS/ASA, or if you have pets and kids around.</p>
 <h2>FAQ</h2><h3>What is the easiest 3D printer for a complete beginner?</h3><p>The Bambu Lab A1 Mini is the most common answer: it calibrates itself, ships with good profiles and is small enough for a desk.</p><h3>Do I need an enclosed 3D printer?</h3><p>Only for heat-sensitive materials like ABS and ASA, or to keep curious hands away. For PLA, an open printer is fine.</p><h3>Resin or filament for a first printer?</h3><p>Filament (FDM) for most people. Resin gives finer detail for miniatures but needs ventilation, gloves and post-processing. See <a href="/resin-vs-fdm/">resin vs FDM</a>.</p>
-<p class="next">Next: <a href="/free-3d-model-sites/">where to find free models</a> · <a href="/pla-vs-petg/">which filament to start with</a></p>''','Printers',disc=True)
+<p class="next">Next: <a href="/free-3d-model-sites/">where to find free models</a> · <a href="/pla-vs-petg/">which filament to start with</a> · <a href="/3d-print-troubleshooting/">fix a failed first print</a></p>''','Printers',disc=True)
 
 # ---------- FREE MODELS ----------
 S=[('Printables','https://www.printables.com/','Prusa\'s model site. High-quality community uploads, good search, active contests and a points system you can trade for filament.'),
@@ -83,7 +83,7 @@ f'''<table><thead><tr><th>Filament</th><th>Strengths</th><th>Weak spots</th><th>
 <h2>Buying filament without regret</h2><ul><li><strong>Diameter:</strong> almost every modern printer uses 1.75 mm.</li><li><strong>Keep it dry.</strong> PETG and TPU absorb moisture, which causes stringing and weak prints. Store spools sealed with desiccant.</li><li><strong>Match the brand's profile.</strong> Printer makers ship tuned profiles for their own filament, which is the easiest place to start.</li><li><strong>Buy one colour in bulk</strong> once you know you like a material, rather than many single spools.</li></ul>
 <p>{amz("PLA filament 1.75mm","PLA on Amazon")} {amz("PETG filament 1.75mm","PETG on Amazon")} {amz("TPU filament 1.75mm","TPU on Amazon")} {amz("filament dryer box","Filament dryers on Amazon")}</p>
 <h2>FAQ</h2><h3>Is PETG stronger than PLA?</h3><p>PETG is tougher (less brittle) and more heat-resistant. PLA can be stiffer, but it snaps rather than bends.</p><h3>Do I need an enclosure for PETG?</h3><p>No. PETG prints fine on open printers. ABS and ASA are the ones that need an enclosure.</p>
-<p class="next">Next: <a href="/resin-vs-fdm/">resin vs FDM</a> · <a href="/best-3d-printers-for-beginners/">best beginner printers</a></p>''','Filament',disc=True)
+<p class="next">Next: <a href="/resin-vs-fdm/">resin vs FDM</a> · <a href="/best-3d-printers-for-beginners/">best beginner printers</a> · <a href="/3d-print-troubleshooting/">fix stringing and warping</a></p>''','Filament',disc=True)
 
 # ---------- RESIN VS FDM ----------
 pages['/resin-vs-fdm/']=art('/resin-vs-fdm/','Resin vs FDM 3D Printing: Which Should You Buy?','Resin vs FDM: which kind of 3D printer?','Resin (SLA/MSLA) vs FDM filament printers compared on detail, cost, mess, safety and what each is best for.',
@@ -115,6 +115,53 @@ pages['/3d-printing-events-2027/']=art('/3d-printing-events-2027/','3D Printing 
 rows+'''<h2>Going for the first time?</h2><ul><li><strong>Register early.</strong> Most shows offer free or discounted visitor passes before a cut-off date.</li><li><strong>Plan by hall.</strong> Big shows group desktop and consumer brands together; start there if you are not an industrial buyer.</li><li><strong>Watch for launch week.</strong> Desktop brands often announce new printers in the weeks around the big shows, and older models get discounted.</li></ul>
 <p class="next">Next: <a href="/best-3d-printers-for-beginners/">current beginner printers</a></p>''','Events')
 
+
+# ---------- TROUBLESHOOTING ----------
+T=[('first-layer','Print will not stick to the bed','The first layer drags around, curls up or the print comes loose halfway through.',
+ ['<strong>Clean the plate.</strong> Fingerprints are the number one cause. Wash a textured PEI plate with warm water and a drop of dish soap, rinse, dry, and stop touching the print area.',
+  '<strong>Re-run calibration.</strong> On a self-levelling printer, run the full bed levelling or calibration routine again, especially after moving the printer.',
+  '<strong>Check the first-layer squish.</strong> The first lines should be slightly flattened and touch each other. Round, separate lines mean the nozzle is too high (lower the Z-offset a little).',
+  '<strong>Use the right bed temperature.</strong> Start from your slicer\'s profile for that filament (PLA is usually around 55-65 C on the bed).',
+  '<strong>Glue stick as a backup.</strong> A thin layer helps small PLA parts hold on, and helps PETG release cleanly from smooth plates.']),
+('warping','Corners lift and warp','The print sticks at first, then the corners curl up as the part gets taller.',
+ ['<strong>Stop drafts.</strong> Air from a window, fan or air conditioner cools one side faster. Move the printer or use an enclosure.',
+  '<strong>Add a brim.</strong> A few millimetres of brim gives corners more grip and peels off afterwards.',
+  '<strong>Reduce part cooling for the first layers.</strong> Most slicer profiles already do this; check it was not set to full from layer one.',
+  '<strong>Pick the right material.</strong> ABS and ASA warp on open printers almost every time. Use PLA or PETG, or move to an enclosed printer.']),
+('stringing','Stringing and thin hairs between parts','Fine plastic threads stretch between separate parts of the print, like cobwebs.',
+ ['<strong>Dry the filament.</strong> Damp filament strings badly, PETG and TPU especially. If it pops or crackles while printing, it is wet.',
+  '<strong>Lower the nozzle temperature</strong> in 5 C steps, staying inside the range printed on the spool.',
+  '<strong>Check retraction.</strong> Use your printer\'s default profile first. If you changed retraction settings, go back to the default before tuning further.',
+  '<strong>Accept a little on PETG.</strong> A few wisps are normal and come off in seconds with a quick heat gun pass or a hobby knife.']),
+('under-extrusion','Gaps, thin walls or missing layers','Walls look see-through, top layers have gaps, or the extruder clicks while printing.',
+ ['<strong>Check the filament path.</strong> A tangled spool or filament that snags on the holder causes gaps mid-print.',
+  '<strong>Clear a partial clog.</strong> Heat the nozzle and push filament through by hand, or use a cold pull or your printer\'s nozzle-cleaning routine.',
+  '<strong>Do not print too fast or too cold.</strong> If you raised the speed, raise the temperature a little or go back to the profile defaults.',
+  '<strong>Replace a worn nozzle.</strong> Nozzles wear out, quickly with glow-in-the-dark and carbon-fibre filaments. They are cheap to swap.']),
+('layer-shift','Layers shifted sideways','Part of the print is offset, like a stack of coins pushed to one side.',
+ ['<strong>Make sure nothing blocks the moving parts.</strong> Cables, the spool or a curled-up print can catch the print head.',
+  '<strong>Check the belts.</strong> A loose belt skips. Most printers have a tension guide in the manual.',
+  '<strong>Put the printer on a solid surface.</strong> Fast printers shake light tables, which can cause shifts.']),
+('elephants-foot','Bottom edge bulges out','The first few millimetres of the part are wider than the rest, so parts do not fit together.',
+ ['<strong>Raise the nozzle slightly</strong> if the first layer is squished very flat.',
+  '<strong>Lower the bed temperature</strong> by 5 C.',
+  '<strong>Use the slicer\'s elephant foot compensation</strong> setting, or add a small chamfer to the bottom edge in the model.']),
+('spaghetti','Spaghetti mess in the middle of a print','The print fails and the printer keeps pushing out loose strands into the air.',
+ ['<strong>Add supports for overhangs.</strong> Anything that hangs out beyond about 45 degrees needs support or a different print orientation.',
+  '<strong>Check adhesion first.</strong> Most spaghetti starts with a part that came loose from the bed (see the first problem above).',
+  '<strong>Turn on failure detection</strong> if your printer has a camera with print-failure detection, so it pauses before wasting a whole spool.'])]
+toc=''.join(f'<li><a href="#{i}">{h}</a></li>' for i,h,*_ in T)
+secs=''.join(f'<section class="pick" id="{i}"><h2>{h}</h2><p><em>What you see:</em> {w}</p><ol class="steps">{"".join(f"<li>{x}</li>" for x in fx)}</ol></section>' for i,h,w,fx in T)
+pages['/3d-print-troubleshooting/']=art('/3d-print-troubleshooting/','3D Print Troubleshooting: Fix the 7 Most Common Beginner Problems','3D print troubleshooting for beginners','Fix the most common 3D printing problems: prints not sticking to the bed, warping, stringing, gaps, layer shifts, elephant\'s foot and spaghetti failures.',
+'Almost every failed first print comes down to the same handful of problems, and most fixes cost nothing. Find what you are seeing below and work through the fixes in order, cheapest and most likely first.',
+f'''<div class="summary"><h2>Jump to the problem</h2><ul>{toc}</ul></div>
+<h2>Before you change any settings</h2><ul><li><strong>Change one thing at a time</strong> and print a small test, so you know what fixed it.</li><li><strong>Start from the printer maker's profile</strong> for your filament. Many beginner problems come from settings copied from somewhere else.</li><li><strong>Watch the first layer.</strong> It decides whether the rest of the print works. Stay for the first few minutes of every new print.</li></ul>
+{secs}
+<h2>Cheap things worth having</h2><p>None of these are required, but they solve most of the problems above for very little money: a glue stick for the bed, a spare textured PEI plate, a filament dryer or a sealed box with desiccant, and spare nozzles for your printer.</p>
+<p>{amz("glue stick 3d printing","Glue sticks on Amazon")} {amz("textured PEI build plate","PEI plates on Amazon")} {amz("filament dryer box","Filament dryers on Amazon")}</p>
+<h2>FAQ</h2><h3>Why does my first layer not stick?</h3><p>Usually a dirty build plate or a nozzle that is slightly too high. Wash the plate with soap and water, re-run calibration and check that the first lines are slightly flattened.</p><h3>How do I know if my filament is wet?</h3><p>It pops or crackles as it prints, strings far more than usual, and the surface looks rough or bubbly. Drying it for a few hours usually fixes all three.</p><h3>Is it the printer or the settings?</h3><p>On a modern self-calibrating printer it is almost always the filament, the plate or a changed setting. Reset to the default profile and print a known-good model before suspecting the hardware.</p>
+<p class="next">Next: <a href="/pla-vs-petg/">which filament to use</a> · <a href="/best-3d-printers-for-beginners/">best beginner printers</a> · <a href="/free-3d-model-sites/">free models to practise on</a></p>''','Troubleshooting',upd='5 Dec 2026',disc=True)
+
 # ---------- HOME ----------
 home=f'''<section class="hero"><div class="wrap hgrid"><div class="htext"><p class="kicker">Desktop 3D printing, explained</p><h1 class="layered">Pick the right printer, find great models, and know which shows matter.</h1><p class="lead">Plain-English guides for people starting out with 3D printing. No spec-sheet worship, just what to buy for what you want to make.</p><p class="cta"><a class="btn big" href="/best-3d-printers-for-beginners/">Best beginner printers</a> <a class="ghost" href="/3d-printing-events-2027/">2027 events calendar</a></p></div><svg class="part" viewBox="0 0 360 300" role="img" aria-label="Illustration of a 3D print being built layer by layer under a printer nozzle"><rect x="10" y="280" width="340" height="12" rx="2" fill="#16191D"/><rect x="10" y="292" width="340" height="6" fill="#C9CED3"/><rect class="ly" style="animation-delay:0ms" x="55.0" y="262" width="250" height="11" rx="5.5" fill="#E2408A"/><rect class="ly" style="animation-delay:55ms" x="64.0" y="248" width="232" height="11" rx="5.5" fill="#E2408A"/><rect class="ly" style="animation-delay:110ms" x="72.5" y="234" width="215" height="11" rx="5.5" fill="#E2408A"/><rect class="ly" style="animation-delay:165ms" x="79.5" y="220" width="201" height="11" rx="5.5" fill="#3A63E8"/><rect class="ly" style="animation-delay:220ms" x="85.0" y="206" width="190" height="11" rx="5.5" fill="#3A63E8"/><rect class="ly" style="animation-delay:275ms" x="88.5" y="192" width="183" height="11" rx="5.5" fill="#3A63E8"/><rect class="ly" style="animation-delay:330ms" x="90.0" y="178" width="180" height="11" rx="5.5" fill="#F25C3B"/><rect class="ly" style="animation-delay:385ms" x="89.0" y="164" width="182" height="11" rx="5.5" fill="#F25C3B"/><rect class="ly" style="animation-delay:440ms" x="86.0" y="150" width="188" height="11" rx="5.5" fill="#F25C3B"/><rect class="ly" style="animation-delay:495ms" x="80.5" y="136" width="199" height="11" rx="5.5" fill="#17A398"/><rect class="ly" style="animation-delay:550ms" x="73.5" y="122" width="213" height="11" rx="5.5" fill="#17A398"/><rect class="ly" style="animation-delay:605ms" x="65.5" y="108" width="229" height="11" rx="5.5" fill="#17A398"/><rect class="ly" style="animation-delay:660ms" x="56.5" y="94" width="247" height="11" rx="5.5" fill="#FFC21A"/><rect class="ly" style="animation-delay:715ms" x="47.5" y="80" width="265" height="11" rx="5.5" fill="#FFC21A"/><rect class="ly" style="animation-delay:770ms" x="39.0" y="66" width="282" height="11" rx="5.5" fill="#FFC21A"/><g class="noz"><path d="M178 0v4" stroke="#FFC21A" stroke-width="3"/><rect x="152" y="2" width="52" height="30" rx="3" fill="#16191D"/><rect x="158" y="8" width="40" height="5" fill="#2b3036"/><rect x="158" y="18" width="40" height="5" fill="#2b3036"/><path d="M168 32h20l-6 18h-8z" fill="#9aa3ad"/><path d="M176 50h4v3h-4z" fill="#16191D"/></g></svg></div></section>
 <div class="wrap"><section class="tiles" aria-label="Guides">
@@ -123,6 +170,7 @@ home=f'''<section class="hero"><div class="wrap hgrid"><div class="htext"><p cla
 <a class="tile g3" href="/pla-vs-petg/"><span class="spool" aria-hidden="true"></span><strong>PLA vs PETG</strong><span class="d">Which filament to use, and when.</span></a>
 <a class="tile g4" href="/resin-vs-fdm/"><span class="spool" aria-hidden="true"></span><strong>Resin vs FDM</strong><span class="d">Which kind of printer suits you.</span></a>
 <a class="tile g5" href="/3d-printing-events-2027/"><span class="spool" aria-hidden="true"></span><strong>Events 2027</strong><span class="d">Formnext, RAPID + TCT, TCT Asia and more.</span></a>
+<a class="tile g4" href="/3d-print-troubleshooting/"><span class="spool" aria-hidden="true"></span><strong>Fix a failed print</strong><span class="d">Bed adhesion, warping, stringing and more.</span></a>
 </section>
 <section class="pickhome g1"><h2>If you only read one thing</h2><p>For most first-time buyers, a small self-calibrating printer like the <strong>Bambu Lab A1 Mini</strong> is the least frustrating start. Want ABS/ASA or a closed box around the printer? Go enclosed. Want colour? Get a multicolour bundle. <a href="/best-3d-printers-for-beginners/">See all seven picks</a>.</p></section></div>'''
 pages['/']=shell('/','3D Live Event - Beginner 3D Printers, Free Models, Filament Guides & Events','Plain-English 3D printing guides: the best beginner printers, free model sites, PLA vs PETG, resin vs FDM, and the 2027 3D printing events calendar.',home,schema='<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"3D Live Event","url":"https://3dliveevent.com/"}</script>')
@@ -161,7 +209,7 @@ shutil.copy(f'{OUT}/_src/style.css',f'{OUT}/style.css')
 open(f'{OUT}/CNAME','w').write('3dliveevent.com')
 open(f'{OUT}/robots.txt','w').write('User-agent: *\nDisallow: /go/\nSitemap: https://3dliveevent.com/sitemap.xml\n')
 idx=[p for p in pages]
-LM={'/':'2026-12-04','/about/':'2026-12-04','/affiliate-disclosure/':'2026-12-04','/contact/':'2026-12-04','/privacy/':'2026-12-04','/best-3d-printers-for-beginners/':'2026-12-04','/pla-vs-petg/':'2026-12-04','/resin-vs-fdm/':'2026-12-04'}
+LM={'/':'2026-12-05','/about/':'2026-12-04','/affiliate-disclosure/':'2026-12-04','/contact/':'2026-12-04','/privacy/':'2026-12-04','/best-3d-printers-for-beginners/':'2026-12-05','/pla-vs-petg/':'2026-12-05','/resin-vs-fdm/':'2026-12-04','/3d-print-troubleshooting/':'2026-12-05'}
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://3dliveevent.com{p}</loc><lastmod>{LM.get(p,"2026-11-25")}</lastmod></url>\n' for p in idx)+'</urlset>\n')
 open(f'{OUT}/404.html','w').write(shell('/404.html','Not found | 3D Live Event','Page not found','<div class="wrap doc"><h1>That page is not here</h1><p><a href="/">Back to the guides</a></p></div>','noindex'))
 open(f'{OUT}/admin.html','w').write('<!doctype html><meta http-equiv="refresh" content="0;url=/"><meta name="robots" content="noindex">')
