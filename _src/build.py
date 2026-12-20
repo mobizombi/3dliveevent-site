@@ -173,7 +173,7 @@ home=f'''<section class="hero"><div class="wrap hgrid"><div class="htext"><p cla
 <a class="tile g4" href="/3d-print-troubleshooting/"><span class="spool" aria-hidden="true"></span><strong>Fix a failed print</strong><span class="d">Bed adhesion, warping, stringing and more.</span></a>
 </section>
 <section class="pickhome g1"><h2>If you only read one thing</h2><p>For most first-time buyers, a small self-calibrating printer like the <strong>Bambu Lab A1 Mini</strong> is the least frustrating start. Want ABS/ASA or a closed box around the printer? Go enclosed. Want colour? Get a multicolour bundle. <a href="/best-3d-printers-for-beginners/">See all seven picks</a>.</p></section></div>'''
-pages['/']=shell('/','3D Live Event - Beginner 3D Printers, Free Models, Filament Guides & Events','Plain-English 3D printing guides: the best beginner printers, free model sites, PLA vs PETG, resin vs FDM, and the 2027 3D printing events calendar.',home,schema='<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"3D Live Event","url":"https://3dliveevent.com/"}</script>')
+pages['/']=shell('/','3D Live Event - Beginner 3D Printers, Free Models & Events','Plain-English 3D printing guides: the best beginner printers, free model sites, PLA vs PETG, resin vs FDM, and the 2027 3D printing events calendar.',home,schema='<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"3D Live Event","url":"https://3dliveevent.com/"}</script>')
 D='4 Dec 2026'
 pages['/about/']=art('/about/','About 3D Live Event','About 3D Live Event','Who runs 3D Live Event, how printer and filament picks are made, and how the site is funded.','3D Live Event publishes plain-English guides to desktop 3D printing for people buying their first or second printer.',
 '''<h2>Who runs the site</h2><p>3D Live Event is an independent site run by Adam S. under Traffic Goat, a small digital publishing studio. It is not owned by, or paid to promote, any printer or filament maker.</p>
@@ -209,7 +209,7 @@ shutil.copy(f'{OUT}/_src/style.css',f'{OUT}/style.css')
 open(f'{OUT}/CNAME','w').write('3dliveevent.com')
 open(f'{OUT}/robots.txt','w').write('User-agent: *\nDisallow: /go/\nSitemap: https://3dliveevent.com/sitemap.xml\n')
 idx=[p for p in pages]
-LM={'/':'2026-12-05','/about/':'2026-12-04','/affiliate-disclosure/':'2026-12-04','/contact/':'2026-12-04','/privacy/':'2026-12-04','/best-3d-printers-for-beginners/':'2026-12-05','/pla-vs-petg/':'2026-12-05','/resin-vs-fdm/':'2026-12-04','/3d-print-troubleshooting/':'2026-12-05'}
+LM={'/':'2026-12-20','/about/':'2026-12-04','/affiliate-disclosure/':'2026-12-04','/contact/':'2026-12-04','/privacy/':'2026-12-04','/best-3d-printers-for-beginners/':'2026-12-05','/pla-vs-petg/':'2026-12-05','/resin-vs-fdm/':'2026-12-04','/3d-print-troubleshooting/':'2026-12-05'}
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://3dliveevent.com{p}</loc><lastmod>{LM.get(p,"2026-11-25")}</lastmod></url>\n' for p in idx)+'</urlset>\n')
 open(f'{OUT}/404.html','w').write(shell('/404.html','Not found | 3D Live Event','Page not found','<div class="wrap doc"><h1>That page is not here</h1><p><a href="/">Back to the guides</a></p></div>','noindex'))
 open(f'{OUT}/admin.html','w').write('<!doctype html><meta http-equiv="refresh" content="0;url=/"><meta name="robots" content="noindex">')
