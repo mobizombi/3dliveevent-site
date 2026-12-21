@@ -24,6 +24,9 @@ def shell(path,title,desc,body,robots='index,follow',schema=''):
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><meta name="robots" content="{robots}">
 <link rel="canonical" href="https://3dliveevent.com{path}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/style.css">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="https://3dliveevent.com{path}"><meta property="og:type" content="website">{schema}
+<meta name="google-site-verification" content="_e8fNGT1WvaHwjQWiyUq7QriEMZaTrY12DZD4188i48">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6RJ8QTQE11"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-6RJ8QTQE11');</script>
 </head><body class="{GUIDE.get(path,'g0')}">
 <header class="bar"><div class="wrap"><a class="logo" href="/">{MARK}3D Live Event</a><nav>{nav}</nav></div></header>
 <main>{body}</main>
