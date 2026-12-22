@@ -142,3 +142,12 @@ td .btn{padding:7px 12px;font-size:14px;margin:2px 4px 4px 0;white-space:nowrap;
 
 .disc{font-size:14px;color:var(--muted);border-left:3px solid #FFC21A;padding:6px 0 6px 12px;margin:0 0 var(--s4);max-width:70ch}.disc a{color:inherit}
 .mail{font-size:19px}
+
+/* first 10 prints + quiz (Q-129) */
+.summary10{background:var(--sheet);border:2px solid var(--ink);border-radius:4px;padding:var(--s4) var(--s5);margin:0 0 var(--s5)}.summary10 p{margin:0}
+.doc .p10{margin:var(--s4) 0}.doc .p10 h3{margin:0 0 var(--s2);font-size:20px}.p10 p{margin:0 0 var(--s2)}
+.set{font-size:15.5px;background:var(--bed);padding:var(--s2) var(--s3);border-radius:4px}
+#pq fieldset{border:0;margin:0 0 var(--s5);padding:0}#pq legend{font-weight:700;padding:0;margin-bottom:var(--s2)}
+#pq label{display:flex;gap:10px;align-items:center;min-height:44px;background:var(--sheet);border:2px solid var(--line);border-radius:4px;padding:10px 14px;margin:var(--s2) 0;cursor:pointer}
+#pq label:has(input:checked){border-color:var(--ink);background:#FFF6D9}#pq input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink)}
+#pq button{font:inherit;font-weight:700;cursor:pointer}#pq-out:empty{display:none}#pq-out h3{margin:0 0 var(--s2);font-size:22px}
