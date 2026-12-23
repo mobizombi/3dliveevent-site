@@ -151,3 +151,17 @@ td .btn{padding:7px 12px;font-size:14px;margin:2px 4px 4px 0;white-space:nowrap;
 #pq label{display:flex;gap:10px;align-items:center;min-height:44px;background:var(--sheet);border:2px solid var(--line);border-radius:4px;padding:10px 14px;margin:var(--s2) 0;cursor:pointer}
 #pq label:has(input:checked){border-color:var(--ink);background:#FFF6D9}#pq input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink)}
 #pq button{font:inherit;font-weight:700;cursor:pointer}#pq-out:empty{display:none}#pq-out h3{margin:0 0 var(--s2);font-size:22px}
+
+/* homepage "New" strip (Q-137) */
+.homenew{margin:var(--s7) 0 0}
+.homenew h2{font-size:26px;margin:0 0 var(--s4)}
+.hn{display:grid;gap:var(--s4) var(--s6)}
+.hncard{display:block;background:var(--sheet);border:2px solid var(--ink);border-left:12px solid var(--signal);border-radius:4px;padding:var(--s5);text-decoration:none}
+.hncard strong{display:block;font-stretch:125%;font-weight:800;font-size:22px;letter-spacing:-.015em;line-height:1.2;margin-bottom:var(--s2)}
+.hncard span{color:var(--muted)}
+.hncard:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.hn ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.hn li{border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 var(--s4)}
+.hn li a{font-weight:600;padding:10px 0;min-height:44px;display:inline-flex;align-items:center}
+.hn time{color:var(--muted);font-size:15px}
+@media(min-width:860px){.hn{grid-template-columns:5fr 6fr;align-items:start}}

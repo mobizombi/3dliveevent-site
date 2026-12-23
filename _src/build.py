@@ -174,8 +174,30 @@ pages['/3d-printer-for-christmas-first-10-prints-2027/']=art('/3d-printer-for-ch
 f10,'First 10 prints',upd='22 Dec 2026',disc=True)
 
 # ---------- HOME ----------
+# "New" strip (Q-129/Q-134/Q-137): quiz card + the 4 newest guides, by publish date. Add a row to PUB for every new guide.
+# Plain internal links only: no JS, no affiliate links, no tracking.
+SHOW_HOME_NEW_STRIP=True
+HOME_CARD='/3d-printer-for-christmas-first-10-prints-2027/'
+PUB=[# path, publish date, link text
+('/3d-printer-for-christmas-first-10-prints-2027/','2026-12-22','Your first 10 prints'),
+('/3d-print-troubleshooting/','2026-12-05','Fix the 7 most common beginner print problems'),
+('/best-3d-printers-for-beginners/','2026-11-25','Best 3D printers for beginners: 7 picks by need'),
+('/free-3d-model-sites/','2026-11-25','Where to download free 3D models'),
+('/3d-printing-events-2027/','2026-11-25','3D printing events calendar for 2027'),
+('/pla-vs-petg/','2026-11-25','PLA vs PETG: which filament to use'),
+('/resin-vs-fdm/','2026-11-25','Resin vs FDM: which kind of printer suits you'),
+]
+def home_new():
+    from datetime import date
+    if not SHOW_HOME_NEW_STRIP: return ''
+    for p,_,_ in PUB: assert p in pages, p
+    def d(x): y=date.fromisoformat(x); return f'{y.day} {y:%b %Y}'
+    top=sorted((r for r in PUB if r[0]!=HOME_CARD),key=lambda r:r[1],reverse=True)[:4]
+    li=''.join(f'<li><a href="{p}">{t}</a> <time datetime="{x}">{d(x)}</time></li>' for p,x,t in top)
+    return f'''<section class="homenew" aria-labelledby="homenew-h"><h2 id="homenew-h">New on 3D Live Event</h2><div class="hn"><a class="hncard" href="{HOME_CARD}"><strong>New printer? Your first 10 prints for 2027</strong><span>What to print first on your FDM or resin printer, with settings and a 1-minute quiz.</span></a><ul>{li}</ul></div></section>
+'''
 home=f'''<section class="hero"><div class="wrap hgrid"><div class="htext"><p class="kicker">Desktop 3D printing, explained</p><h1 class="layered">Pick the right printer, find great models, and know which shows matter.</h1><p class="lead">Plain-English guides for people starting out with 3D printing. No spec-sheet worship, just what to buy for what you want to make.</p><p class="cta"><a class="btn big" href="/best-3d-printers-for-beginners/">Best beginner printers</a> <a class="ghost" href="/3d-printing-events-2027/">2027 events calendar</a></p></div><svg class="part" viewBox="0 0 360 300" role="img" aria-label="Illustration of a 3D print being built layer by layer under a printer nozzle"><rect x="10" y="280" width="340" height="12" rx="2" fill="#16191D"/><rect x="10" y="292" width="340" height="6" fill="#C9CED3"/><rect class="ly" style="animation-delay:0ms" x="55.0" y="262" width="250" height="11" rx="5.5" fill="#E2408A"/><rect class="ly" style="animation-delay:55ms" x="64.0" y="248" width="232" height="11" rx="5.5" fill="#E2408A"/><rect class="ly" style="animation-delay:110ms" x="72.5" y="234" width="215" height="11" rx="5.5" fill="#E2408A"/><rect class="ly" style="animation-delay:165ms" x="79.5" y="220" width="201" height="11" rx="5.5" fill="#3A63E8"/><rect class="ly" style="animation-delay:220ms" x="85.0" y="206" width="190" height="11" rx="5.5" fill="#3A63E8"/><rect class="ly" style="animation-delay:275ms" x="88.5" y="192" width="183" height="11" rx="5.5" fill="#3A63E8"/><rect class="ly" style="animation-delay:330ms" x="90.0" y="178" width="180" height="11" rx="5.5" fill="#F25C3B"/><rect class="ly" style="animation-delay:385ms" x="89.0" y="164" width="182" height="11" rx="5.5" fill="#F25C3B"/><rect class="ly" style="animation-delay:440ms" x="86.0" y="150" width="188" height="11" rx="5.5" fill="#F25C3B"/><rect class="ly" style="animation-delay:495ms" x="80.5" y="136" width="199" height="11" rx="5.5" fill="#17A398"/><rect class="ly" style="animation-delay:550ms" x="73.5" y="122" width="213" height="11" rx="5.5" fill="#17A398"/><rect class="ly" style="animation-delay:605ms" x="65.5" y="108" width="229" height="11" rx="5.5" fill="#17A398"/><rect class="ly" style="animation-delay:660ms" x="56.5" y="94" width="247" height="11" rx="5.5" fill="#FFC21A"/><rect class="ly" style="animation-delay:715ms" x="47.5" y="80" width="265" height="11" rx="5.5" fill="#FFC21A"/><rect class="ly" style="animation-delay:770ms" x="39.0" y="66" width="282" height="11" rx="5.5" fill="#FFC21A"/><g class="noz"><path d="M178 0v4" stroke="#FFC21A" stroke-width="3"/><rect x="152" y="2" width="52" height="30" rx="3" fill="#16191D"/><rect x="158" y="8" width="40" height="5" fill="#2b3036"/><rect x="158" y="18" width="40" height="5" fill="#2b3036"/><path d="M168 32h20l-6 18h-8z" fill="#9aa3ad"/><path d="M176 50h4v3h-4z" fill="#16191D"/></g></svg></div></section>
-<div class="wrap"><section class="tiles" aria-label="Guides">
+<div class="wrap">{home_new()}<section class="tiles" aria-label="Guides">
 <a class="tile g1" href="/best-3d-printers-for-beginners/"><span class="spool" aria-hidden="true"></span><strong>Best printers for beginners</strong><span class="d">Seven picks by what you want to print.</span></a>
 <a class="tile g2" href="/free-3d-model-sites/"><span class="spool" aria-hidden="true"></span><strong>Free model sites</strong><span class="d">Where to download free STL and 3MF files.</span></a>
 <a class="tile g3" href="/pla-vs-petg/"><span class="spool" aria-hidden="true"></span><strong>PLA vs PETG</strong><span class="d">Which filament to use, and when.</span></a>
@@ -220,7 +242,7 @@ shutil.copy(f'{OUT}/_src/style.css',f'{OUT}/style.css')
 open(f'{OUT}/CNAME','w').write('3dliveevent.com')
 open(f'{OUT}/robots.txt','w').write('User-agent: *\nDisallow: /go/\nSitemap: https://3dliveevent.com/sitemap.xml\n')
 idx=[p for p in pages]
-LM={'/':'2026-12-20','/about/':'2026-12-04','/affiliate-disclosure/':'2026-12-04','/contact/':'2026-12-04','/privacy/':'2026-12-22','/3d-printer-for-christmas-first-10-prints-2027/':'2026-12-22','/best-3d-printers-for-beginners/':'2026-12-05','/pla-vs-petg/':'2026-12-05','/resin-vs-fdm/':'2026-12-04','/3d-print-troubleshooting/':'2026-12-05'}
+LM={'/':'2027-01-17','/about/':'2026-12-04','/affiliate-disclosure/':'2026-12-04','/contact/':'2026-12-04','/privacy/':'2026-12-22','/3d-printer-for-christmas-first-10-prints-2027/':'2026-12-22','/best-3d-printers-for-beginners/':'2026-12-05','/pla-vs-petg/':'2026-12-05','/resin-vs-fdm/':'2026-12-04','/3d-print-troubleshooting/':'2026-12-05'}
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://3dliveevent.com{p}</loc><lastmod>{LM.get(p,"2026-11-25")}</lastmod></url>\n' for p in idx)+'</urlset>\n')
 open(f'{OUT}/404.html','w').write(shell('/404.html','Not found | 3D Live Event','Page not found','<div class="wrap doc"><h1>That page is not here</h1><p><a href="/">Back to the guides</a></p></div>','noindex'))
 open(f'{OUT}/admin.html','w').write('<!doctype html><meta http-equiv="refresh" content="0;url=/"><meta name="robots" content="noindex">')
