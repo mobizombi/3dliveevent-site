@@ -85,7 +85,7 @@ F=[('PLA','Easiest to print, low warping, wide colour range.','Softens in heat (
 ('TPU','Flexible and rubbery.','Slow to print, tricky on some extruders.','Phone cases, gaskets, bumpers, wheels.'),
 ('ABS / ASA','Strong, heat-resistant; ASA also resists UV.','Fumes and warping, needs an enclosure.','Car parts, outdoor fittings, anything near heat.')]
 rows=''.join(f'<tr><td><strong>{a}</strong></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a,b,c,d in F)
-pages['/pla-vs-petg/']=art('/pla-vs-petg/','PLA vs PETG (and TPU, ABS, ASA): Which Filament Should You Use?','PLA vs PETG: which filament should you use?','PLA vs PETG compared, plus when to use TPU, ABS and ASA. A simple guide to choosing 3D printer filament.',
+pages['/pla-vs-petg/']=art('/pla-vs-petg/','PLA vs PETG (and TPU, ABS, ASA): Which Filament Should You Use?','PLA vs PETG: which filament should you use?','PLA vs PETG compared on strength, heat and ease of printing, plus when to use TPU, ABS and ASA. A simple guide to choosing 3D printer filament.',
 'Start with PLA. Move to PETG when a part needs to be tougher or survive some heat. Reach for TPU, ABS or ASA only for specific jobs.',
 f'''<table><thead><tr><th>Filament</th><th>Strengths</th><th>Weak spots</th><th>Use it for</th></tr></thead><tbody>{rows}</tbody></table>
 <h2>PLA vs PETG in one paragraph</h2><p>PLA is the easy default: it prints cleanly on almost any machine and looks great. Its weakness is heat; it starts to soften around the temperature of a car interior in summer. PETG is tougher, bends before it snaps and handles more heat, but it strings more and needs slightly more tuning. If a print is decorative, use PLA. If it has to do a job, try PETG.</p>
@@ -95,7 +95,7 @@ f'''<table><thead><tr><th>Filament</th><th>Strengths</th><th>Weak spots</th><th>
 <p class="next">Next: <a href="/resin-vs-fdm/">resin vs FDM</a> · <a href="/best-3d-printers-for-beginners/">best beginner printers</a> · <a href="/3d-print-troubleshooting/">fix stringing and warping</a></p>''','Filament',disc=True)
 
 # ---------- RESIN VS FDM ----------
-pages['/resin-vs-fdm/']=art('/resin-vs-fdm/','Resin vs FDM 3D Printing: Which Should You Buy?','Resin vs FDM: which kind of 3D printer?','Resin (SLA/MSLA) vs FDM filament printers compared on detail, cost, mess, safety and what each is best for.',
+pages['/resin-vs-fdm/']=art('/resin-vs-fdm/','Resin vs FDM 3D Printing: Which Should You Buy?','Resin vs FDM: which kind of 3D printer?','Resin (SLA/MSLA) vs FDM filament printers compared on detail, cost, speed, mess and safety, so you can pick the right first 3D printer.',
 'FDM printers melt plastic filament and build parts layer by layer. Resin printers cure liquid resin with light. Resin wins on fine detail; FDM wins on almost everything else.',
 '''<table><thead><tr><th></th><th>FDM (filament)</th><th>Resin</th></tr></thead><tbody>
 <tr><td>Detail</td><td>Good; visible layer lines</td><td>Excellent; near-invisible layers</td></tr>
@@ -116,11 +116,12 @@ pages['/resin-vs-fdm/']=art('/resin-vs-fdm/','Resin vs FDM 3D Printing: Which Sh
 <p class="next">Next: <a href="/best-3d-printers-for-beginners/">best beginner FDM printers</a> · <a href="/pla-vs-petg/">PLA vs PETG</a> · <a href="/free-3d-model-sites/">free models to print</a></p>''','Resin vs FDM',upd='27 Dec 2026',disc=True)
 
 # ---------- EVENTS ----------
-E=[('Apr 2027 (mid-April)','RAPID + TCT','Detroit, USA','North America\'s biggest additive manufacturing show. Industrial focus, big hardware launches.','https://www.rapid3devent.com/'),
+E=[('13-15 Apr 2027','RAPID + TCT','Detroit, USA','Exhibits 13-15 April at Huntington Place; the conference starts a day earlier, on 12 April. North America\'s biggest additive manufacturing show. Industrial focus, big hardware launches.','https://www.rapid3devent.com/'),
 ('25-27 May 2027','Rapid.Tech 3D','Erfurt, Germany','German user conference and exhibition on additive manufacturing applications.','https://www.rapidtech-3d.de/'),
 ('27-29 May 2027','TCT Asia','Shanghai, China','Asia\'s largest 3D printing show; where many desktop brands preview new machines.','https://en.tctasia.cn/'),
 ('15-16 Sep 2027','3D Print Congress & Exhibition','Lyon, France','French industry congress and expo for additive manufacturing.','https://www.3dprint-exhibition.com/'),
 ('30 Sep - 2 Oct 2027','EXPO3D Istanbul','Istanbul, Turkey','Regional 3D printing and scanning expo.','https://expo3d.istanbul/en/'),
+('12-14 Aug 2027','TCT Shenzhen','Shenzhen, China','The second TCT show in China, at the Shenzhen Convention & Exhibition Center.','https://en.tctasia.cn/'),
 ('26-29 Oct 2027','Formnext','Frankfurt, Germany','The world\'s largest additive manufacturing trade fair. If you go to one industry show, make it this one.','https://formnext.mesago.com/')]
 MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 def strip(d):
@@ -130,7 +131,7 @@ rows=''.join(f'<div class="ev"><div class="evd">{d}{strip(d)}</div><div><h3>{n}<
 pages['/3d-printing-events-2027/']=art('/3d-printing-events-2027/','3D Printing Events 2027: Trade Shows and Expos Calendar','3D printing events in 2027','Calendar of the main 3D printing and additive manufacturing trade shows in 2027: Formnext, RAPID + TCT, TCT Asia, Rapid.Tech 3D and more.',
 'The shows where new printers launch and the industry meets. Dates come from organiser and event-listing pages; always confirm on the official site before booking travel.',
 rows+'''<h2>Going for the first time?</h2><ul><li><strong>Register early.</strong> Most shows offer free or discounted visitor passes before a cut-off date.</li><li><strong>Plan by hall.</strong> Big shows group desktop and consumer brands together; start there if you are not an industrial buyer.</li><li><strong>Watch for launch week.</strong> Desktop brands often announce new printers in the weeks around the big shows, and older models get discounted.</li></ul>
-<p class="next">Next: <a href="/best-3d-printers-for-beginners/">current beginner printers</a></p>''','Events')
+<p class="next">Next: <a href="/best-3d-printers-for-beginners/">current beginner printers</a></p>''','Events',upd='27 Dec 2026')
 
 
 # ---------- TROUBLESHOOTING ----------
@@ -200,7 +201,7 @@ home=f'''<section class="hero"><div class="wrap hgrid"><div class="htext"><p cla
 <section class="pickhome g1"><h2>If you only read one thing</h2><p>For most first-time buyers, a small self-calibrating printer like the <strong>Bambu Lab A1 Mini</strong> is the least frustrating start. Want ABS/ASA or a closed box around the printer? Go enclosed. Want colour? Get a multicolour bundle. <a href="/best-3d-printers-for-beginners/">See all seven picks</a>.</p></section></div>'''
 pages['/']=shell('/','3D Live Event - Beginner 3D Printers, Free Models & Events','Plain-English 3D printing guides: the best beginner printers, free model sites, PLA vs PETG, resin vs FDM, and the 2027 3D printing events calendar.',home,schema='<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"3D Live Event","url":"https://3dliveevent.com/"}</script>')
 D='4 Dec 2026'
-pages['/about/']=art('/about/','About 3D Live Event','About 3D Live Event','Who runs 3D Live Event, how printer and filament picks are made, and how the site is funded.','3D Live Event publishes plain-English guides to desktop 3D printing for people buying their first or second printer.',
+pages['/about/']=art('/about/','About 3D Live Event','About 3D Live Event','Who runs 3D Live Event, how we choose the printers and filament in our guides, how the site is funded, and how to tell us about a mistake.','3D Live Event publishes plain-English guides to desktop 3D printing for people buying their first or second printer.',
 '''<h2>Who runs the site</h2><p>3D Live Event is an independent site run by Adam S. under Traffic Goat, a small digital publishing studio. It is not owned by, or paid to promote, any printer or filament maker.</p>
 <h2>How picks are made</h2><ul><li><strong>Sources:</strong> manufacturer specifications, published reviews and long-running community threads (Reddit, maker forums and model-site "makes").</li><li><strong>No fake testing claims:</strong> we do not say we tested a printer by hand unless we did.</li><li><strong>Picked by job, not by spec sheet:</strong> each printer is listed for the kind of printing it suits best.</li><li><strong>Kept current:</strong> pages are reviewed when new models ship or prices move, and the "Updated" date at the top of each guide shows the last review.</li></ul>
 <h2>How the site is funded</h2><p>Some links on the site are affiliate links. If you buy through them, the store may pay us a commission at no extra cost to you. Commissions never decide a pick: the A1 Mini is our top beginner pick whether or not a commission exists. Full details are on the <a href="/affiliate-disclosure/">affiliate disclosure</a> page.</p>
@@ -211,7 +212,7 @@ pages['/affiliate-disclosure/']=art('/affiliate-disclosure/','Affiliate Disclosu
 <h2>What affiliate links do not change</h2><ul><li>Which products we recommend, or the order we list them in.</li><li>What we say about a product's weak spots. Every pick has a "Watch out" list.</li><li>Whether we link to free resources. Many of our recommendations, like the free model sites, earn us nothing.</li></ul>
 <h2>Labelling</h2><p>Guides that contain affiliate links say so near the top of the page, and every page repeats it in the footer. Affiliate links are marked rel="sponsored" for search engines.</p>
 <h2>Questions</h2><p>If anything here is unclear, ask us on the <a href="/contact/">contact page</a>.</p>''','Affiliate disclosure',upd=D)
-pages['/contact/']=art('/contact/','Contact | 3D Live Event','Contact','How to contact 3D Live Event about corrections, partnerships or anything else.','The quickest way to reach us is email.',
+pages['/contact/']=art('/contact/','Contact | 3D Live Event','Contact','How to contact 3D Live Event by email about a correction to a guide, an event date that has changed, a partnership or anything else.','The quickest way to reach us is email.',
 '''<p class="mail"><strong>Email:</strong> <a href="mailto:trafficgoathq@gmail.com?subject=3D%20Live%20Event">trafficgoathq@gmail.com</a></p>
 <h2>What to write to us about</h2><ul><li><strong>Corrections:</strong> a wrong spec, an outdated price or a broken link. Please include the page address.</li><li><strong>Brands and affiliate programs:</strong> partnership or program questions. We do not accept payment for placement in our picks.</li><li><strong>Event organisers:</strong> date changes or new shows for the events calendar.</li></ul>
 <p>We usually reply within two working days. 3D Live Event is run by Adam S. under Traffic Goat.</p>''','Contact',upd=D)
@@ -234,7 +235,7 @@ shutil.copy(f'{OUT}/_src/style.css',f'{OUT}/style.css')
 open(f'{OUT}/CNAME','w').write('3dliveevent.com')
 open(f'{OUT}/robots.txt','w').write('User-agent: *\nDisallow: /go/\nSitemap: https://3dliveevent.com/sitemap.xml\n')
 idx=[p for p in pages]
-LM={'/':'2026-12-20','/about/':'2026-12-04','/affiliate-disclosure/':'2026-12-04','/contact/':'2026-12-04','/privacy/':'2026-12-22','/3d-printer-for-christmas-first-10-prints-2027/':'2026-12-22','/best-3d-printers-for-beginners/':'2026-12-05','/pla-vs-petg/':'2026-12-05','/resin-vs-fdm/':'2026-12-27','/free-3d-model-sites/':'2026-12-27','/3d-print-troubleshooting/':'2026-12-05'}
+LM={'/':'2026-12-20','/3d-printing-events-2027/':'2026-12-27','/about/':'2026-12-04','/affiliate-disclosure/':'2026-12-04','/contact/':'2026-12-04','/privacy/':'2026-12-22','/3d-printer-for-christmas-first-10-prints-2027/':'2026-12-22','/best-3d-printers-for-beginners/':'2026-12-05','/pla-vs-petg/':'2026-12-05','/resin-vs-fdm/':'2026-12-27','/free-3d-model-sites/':'2026-12-27','/3d-print-troubleshooting/':'2026-12-05'}
 open(f'{OUT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>https://3dliveevent.com{p}</loc><lastmod>{LM.get(p,"2026-11-25")}</lastmod></url>\n' for p in idx)+'</urlset>\n')
 open(f'{OUT}/404.html','w').write(shell('/404.html','Not found | 3D Live Event','Page not found','<div class="wrap doc"><h1>That page is not here</h1><p><a href="/">Back to the guides</a></p></div>','noindex'))
 open(f'{OUT}/admin.html','w').write('<!doctype html><meta http-equiv="refresh" content="0;url=/"><meta name="robots" content="noindex">')
