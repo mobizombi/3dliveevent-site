@@ -119,9 +119,9 @@ pages['/resin-vs-fdm/']=art('/resin-vs-fdm/','Resin vs FDM 3D Printing: Which Sh
 E=[('13-15 Apr 2027','RAPID + TCT','Detroit, USA','Exhibits 13-15 April at Huntington Place; the conference starts a day earlier, on 12 April. North America\'s biggest additive manufacturing show. Industrial focus, big hardware launches.','https://www.rapid3devent.com/'),
 ('25-27 May 2027','Rapid.Tech 3D','Erfurt, Germany','German user conference and exhibition on additive manufacturing applications.','https://www.rapidtech-3d.de/'),
 ('27-29 May 2027','TCT Asia','Shanghai, China','Asia\'s largest 3D printing show; where many desktop brands preview new machines.','https://en.tctasia.cn/'),
+('12-14 Aug 2027','TCT Shenzhen','Shenzhen, China','The second TCT show in China, at the Shenzhen Convention & Exhibition Center.','https://en.tctasia.cn/'),
 ('15-16 Sep 2027','3D Print Congress & Exhibition','Lyon, France','French industry congress and expo for additive manufacturing.','https://www.3dprint-exhibition.com/'),
 ('30 Sep - 2 Oct 2027','EXPO3D Istanbul','Istanbul, Turkey','Regional 3D printing and scanning expo.','https://expo3d.istanbul/en/'),
-('12-14 Aug 2027','TCT Shenzhen','Shenzhen, China','The second TCT show in China, at the Shenzhen Convention & Exhibition Center.','https://en.tctasia.cn/'),
 ('26-29 Oct 2027','Formnext','Frankfurt, Germany','The world\'s largest additive manufacturing trade fair. If you go to one industry show, make it this one.','https://formnext.mesago.com/')]
 MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
 def strip(d):
